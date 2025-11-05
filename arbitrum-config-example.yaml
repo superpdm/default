@@ -1,0 +1,100 @@
+# Arbitrum 节点配置示例
+# 展示如何配置 Beacon Chain 提供商
+
+# ============================================
+# 方案 1: 使用 Ankr (推荐 - 免费)
+# ============================================
+l1:
+  url: "https://eth-mainnet.g.alchemy.com/v2/YOUR-API-KEY"  # 或其他 L1 RPC
+  beacon: "https://rpc.ankr.com/eth_beacon"
+  beacon-poll-interval: "15s"
+
+l2:
+  chain-id: 42161
+
+http:
+  addr: "0.0.0.0"
+  port: 8547
+  vhosts: "*"
+  corsdomain: "*"
+  api:
+    - net
+    - web3
+    - eth
+    - debug
+
+# ============================================
+# 方案 2: 使用 PublicNode (免费)
+# ============================================
+# l1:
+#   beacon: "https://ethereum-beacon-api.publicnode.com"
+
+# ============================================
+# 方案 3: 使用 Infura (需要 API Key)
+# ============================================
+# l1:
+#   url: "https://mainnet.infura.io/v3/YOUR-API-KEY"
+#   beacon: "https://mainnet.infura.io/beacon-http/v1"
+
+# ============================================
+# 方案 4: 使用 QuickNode (需要注册)
+# ============================================
+# l1:
+#   url: "https://your-endpoint.quiknode.pro"
+#   beacon: "https://your-endpoint.quiknode.pro/beacon-http"
+
+# ============================================
+# 方案 5: 使用本地 Beacon 节点 (最可靠)
+# ============================================
+# l1:
+#   beacon: "http://localhost:5052"
+
+# ============================================
+# 高级配置: 多个后备端点
+# ============================================
+# 注意: 某些版本可能不支持多个 beacon 端点
+# 请查阅最新的 Nitro 文档
+
+# ============================================
+# 其他重要配置项
+# ============================================
+
+# 执行层配置
+execution:
+  forwarding-target: "https://arb1.arbitrum.io/rpc"  # 可选：转发到公共 RPC
+  # caching:
+  #   archive: true  # 如果需要存档模式
+
+# 节点配置
+node:
+  # data-availability:
+  #   enable: true
+  #   rest-aggregator:
+  #     enable: true
+  #     urls:
+  #       - "https://das1.arbitrum.io/das"
+  #       - "https://das2.arbitrum.io/das"
+
+# 日志配置
+log:
+  level: "info"  # debug, info, warn, error
+  format: "json"  # json 或 text
+
+# 指标配置
+metrics:
+  enable: true
+  addr: "0.0.0.0"
+  port: 6070
+
+# 性能配置
+persistent:
+  chain: "/home/user/.arbitrum/mainnet"
+  global-config: "/home/user/.arbitrum/config"
+
+# ============================================
+# 环境变量配置 (替代方案)
+# ============================================
+# 可以通过环境变量设置配置项:
+# export L1_BEACON_URL=https://rpc.ankr.com/eth_beacon
+# export L1_URL=https://eth-mainnet.g.alchemy.com/v2/YOUR-API-KEY
+# export CHAIN_ID=42161
